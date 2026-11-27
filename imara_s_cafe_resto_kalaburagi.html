@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imara's Cafe & Resto | Orchid Mall, Kalaburagi</title>
+  <meta name="description" content="Cozy artisan coffee shop & casual dining resto on the 1st Floor of Orchid King of Malls, Kalaburagi. Signature pizzas, gourmet wraps, refreshing mojitos & handcrafted brews." />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: {
+              950: '#18100C',
+              900: '#231712',
+              800: '#34231B',
+              700: '#4A3328',
+              600: '#654637',
+            },
+            cream: {
+              50: '#FDFBF7',
+              100: '#F7F2E9',
+              200: '#EDE3D3',
+              300: '#DECDB5',
+            },
+            terracotta: {
+              500: '#C86D51',
+              600: '#B0573C',
+              700: '#8F422B',
+            },
+            gold: {
+              400: '#E2B86B',
+              500: '#CCA052',
+              600: '#B3873C',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'warm': '0 20px 45px -15px rgba(35, 23, 18, 0.14)',
+            'warm-lg': '0 25px 60px -15px rgba(35, 23, 18, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Animations & Aesthetic Details */
+    body {
+      background-color: #FDFBF7;
+      color: #231712;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Hero Ambient Slow Zoom */
+    @keyframes ambientZoom {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+    .animate-ambient-zoom {
+      animation: ambientZoom 24s ease-in-out infinite;
+    }
+
+    /* Gentle Floating Cards */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes floatDelayed {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+    .animate-float-delayed {
+      animation: floatDelayed 6.5s ease-in-out 1.5s infinite;
+    }
+
+    /* Scroll Reveal Classes */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F2E9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C86D51;
+      border-radius: 9999px;
+    }
+
+    /* Grain texture overlay */
+    .grain-overlay {
+      background-image: radial-gradient(rgba(204, 160, 82, 0.08) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Hide scrollbar for horizontal category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-terracotta-500 selection:text-white">
+
+  <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-espresso-950/75 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-terracotta-500 to-gold-500 flex items-center justify-center text-white shadow-lg group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-mug-hot text-lg"></i>
+          </div>
+          <div>
+            <span class="font-serif text-2xl sm:text-[26px] font-bold tracking-wide text-cream-50 block leading-none">
+              Imara's
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-gold-400 font-semibold block mt-1">
+              Cafe &amp; Resto
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-cream-200">
+          <a href="#about" class="hover:text-gold-400 transition-colors py-2">Our Story</a>
+          <a href="#menu" class="hover:text-gold-400 transition-colors py-2">Menu</a>
+          <a href="#vibe" class="hover:text-gold-400 transition-colors py-2">Ambiance</a>
+          <a href="#reviews" class="hover:text-gold-400 transition-colors py-2">Guest Love</a>
+          <a href="#visit" class="hover:text-gold-400 transition-colors py-2">Visit Us</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Order Tray Trigger Button -->
+          <button onclick="openOrderModal('order')" aria-label="View Order Tray" class="relative p-3 rounded-xl bg-white/10 hover:bg-white/20 text-cream-50 transition-all active:scale-95">
+            <i class="fa-solid fa-bag-shopping text-base"></i>
+            <span id="nav-cart-badge" class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-terracotta-500 text-white text-[11px] font-bold flex items-center justify-center shadow">
+              0
+            </span>
+          </button>
+
+          <!-- Reserve / Order CTA -->
+          <button onclick="openOrderModal('reserve')" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-terracotta-500 to-terracotta-600 hover:from-terracotta-600 hover:to-terracotta-700 text-white text-sm font-semibold shadow-lg shadow-terracotta-600/30 transition-all hover:-translate-y-0.5 active:translate-y-0">
+            <i class="fa-regular fa-calendar-check"></i>
+            <span>Reserve / Order</span>
+          </button>
+
+          <!-- Mobile Hamburger Menu Toggle -->
+          <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-3 rounded-xl bg-white/10 hover:bg-white/20 text-cream-50 transition-colors">
+            <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-espresso-900/98 backdrop-blur-xl border-b border-white/10 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+      <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-cream-100 hover:bg-white/10 font-medium transition-colors">Our Story</a>
+      <a href="#menu" class="mobile-nav-link block px-4 py-3 rounded-xl text-cream-100 hover:bg-white/10 font-medium transition-colors">Menu</a>
+      <a href="#vibe" class="mobile-nav-link block px-4 py-3 rounded-xl text-cream-100 hover:bg-white/10 font-medium transition-colors">Ambiance &amp; Instagram</a>
+      <a href="#reviews" class="mobile-nav-link block px-4 py-3 rounded-xl text-cream-100 hover:bg-white/10 font-medium transition-colors">Guest Reviews</a>
+      <a href="#visit" class="mobile-nav-link block px-4 py-3 rounded-xl text-cream-100 hover:bg-white/10 font-medium transition-colors">Location &amp; Hours</a>
+      <div class="pt-3 grid grid-cols-2 gap-3">
+        <button onclick="toggleMobileMenu(); openOrderModal('reserve')" class="w-full py-3.5 px-4 rounded-xl bg-terracotta-500 text-white font-semibold text-sm text-center shadow-lg">
+          Book a Table
+        </button>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=17.3281938,76.8338257&destination_place_id=ChIJ60ssIgDHyDsRmzJnNT7skmQ" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-white/10 text-cream-50 font-semibold text-sm text-center border border-white/15">
+          Directions
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== FULL-VIEWPORT HERO SECTION ==================== -->
+  <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-espresso-950">
+    <!-- Ambient Zooming Background Image -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1920&q=80"
+        onerror="this.src='https://placehold.co/1920x1080/231712/E2B86B?text=Imara%27s+Cafe+%26+Resto'"
+        alt="Warm cozy cafe ambiance with artisan coffee at Imara's Cafe & Resto"
+        class="w-full h-full object-cover opacity-40 animate-ambient-zoom"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-espresso-950 via-espresso-950/85 to-espresso-950/55"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-espresso-950 via-transparent to-espresso-950/60"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-6 text-left">
+          <!-- Open Today Live Status Pill -->
+          <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-gold-400/30 text-cream-100 text-xs sm:text-sm font-medium">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="open-status-text">Open Today · Closes at 10:00 PM</span>
+            <span class="text-gold-400 hidden sm:inline">•</span>
+            <span class="text-gold-400 hidden sm:inline">₹1 – ₹800 per person</span>
+          </div>
+
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-cream-50 leading-[1.08] tracking-tight">
+            Where Warm Brews Meet <span class="italic text-gold-400 font-normal">Artisan Comfort</span> in Kalaburagi.
+          </h1>
+
+          <p class="text-cream-200/90 text-base sm:text-lg max-w-xl leading-relaxed font-light">
+            Tucked on the 1st Floor of <strong class="text-cream-50 font-semibold">Orchid King of Malls</strong>, Imara's Cafe &amp; Resto brings together handcrafted specialty coffee, wood-fired style signature pizzas, gourmet wraps, and sparkling mojitos for effortless dine-in &amp; takeaway moments.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <a href="#menu" class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-r from-terracotta-500 to-terracotta-600 hover:from-terracotta-600 hover:to-terracotta-700 text-white font-semibold text-base shadow-xl shadow-terracotta-600/30 transition-all hover:-translate-y-0.5">
+              <span>Explore Menu</span>
+              <i class="fa-solid fa-arrow-right text-sm"></i>
+            </a>
+
+            <a href="https://www.google.com/maps/dir/?api=1&destination=17.3281938,76.8338257&destination_place_id=ChIJ60ssIgDHyDsRmzJnNT7skmQ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/20 text-cream-50 font-semibold text-base transition-all hover:-translate-y-0.5">
+              <i class="fa-solid fa-location-dot text-gold-400"></i>
+              <span>Get Directions</span>
+            </a>
+          </div>
+
+          <!-- Service Badges -->
+          <div class="pt-4 flex flex-wrap items-center gap-6 text-xs sm:text-sm text-cream-300 border-t border-white/10">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-utensils text-gold-400"></i>
+              <span>Cozy Dine-In</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-bag-shopping text-gold-400"></i>
+              <span>Quick Takeaway</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-building text-gold-400"></i>
+              <span>Floor 1, Orchid Mall</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Showcase (Floating Animated Cards) -->
+        <div class="lg:col-span-5 relative hidden sm:block">
+          <div class="relative mx-auto max-w-md">
+            <!-- Main Featured Image Frame -->
+            <div class="rounded-3xl overflow-hidden border-2 border-gold-400/25 shadow-2xl aspect-[4/5] bg-espresso-900">
+              <img
+                src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80"
+                onerror="this.src='https://placehold.co/600x750/34231B/E2B86B?text=Signature+Artisan+Pizza'"
+                alt="Signature Wood-Fired Style Pizza at Imara's Cafe"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/80 via-transparent to-transparent"></div>
+              <div class="absolute bottom-5 left-5 right-5 text-cream-50">
+                <span class="text-xs uppercase tracking-widest text-gold-400 font-semibold">House Favorite</span>
+                <p class="font-serif text-2xl font-bold mt-0.5">Imara's Signature Loaded Pizza</p>
+              </div>
+            </div>
+
+            <!-- Floating Card 1: Artisan Coffee -->
+            <div class="animate-float absolute -left-8 top-10 bg-cream-50/95 backdrop-blur-md p-3.5 rounded-2xl shadow-warm-lg border border-cream-200 flex items-center gap-3.5 max-w-[235px]">
+              <img
+                src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=200&q=80"
+                onerror="this.src='https://placehold.co/100x100/C86D51/FFFFFF?text=Latte'"
+                alt="Velvet Hazelnut Latte"
+                class="w-14 h-14 rounded-xl object-cover shrink-0"
+              />
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta-600">Artisan Brew</span>
+                <h4 class="font-serif text-base font-bold text-espresso-900 leading-tight">Hazelnut Velvet Latte</h4>
+                <p class="text-xs text-espresso-600 font-semibold mt-0.5">₹180</p>
+              </div>
+            </div>
+
+            <!-- Floating Card 2: Refreshing Mojito -->
+            <div class="animate-float-delayed absolute -right-6 bottom-20 bg-espresso-900/95 backdrop-blur-md p-3.5 rounded-2xl shadow-warm-lg border border-gold-400/30 flex items-center gap-3.5 max-w-[240px]">
+              <img
+                src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=200&q=80"
+                onerror="this.src='https://placehold.co/100x100/231712/E2B86B?text=Mojito'"
+                alt="Mint Lime Mojito"
+                class="w-14 h-14 rounded-xl object-cover shrink-0"
+              />
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-gold-400">Chilled Cooler</span>
+                <h4 class="font-serif text-base font-bold text-cream-50 leading-tight">Classic Virgin Mojito</h4>
+                <p class="text-xs text-cream-300 font-semibold mt-0.5">₹140</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT / OUR STORY SECTION ==================== -->
+  <section id="about" class="py-20 sm:py-28 bg-cream-50 grain-overlay relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <!-- Left Aesthetic Collage -->
+        <div class="lg:col-span-6 reveal">
+          <div class="grid grid-cols-2 gap-4 sm:gap-6">
+            <div class="space-y-4 sm:space-y-6 pt-8">
+              <div class="rounded-3xl overflow-hidden shadow-warm aspect-[4/5]">
+                <img
+                  src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=700&q=80"
+                  onerror="this.src='https://placehold.co/500x625/34231B/FDFBF7?text=Cozy+Seating'"
+                  alt="Cozy interior seating at Imara's Cafe & Resto"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+              <div class="bg-espresso-900 text-cream-50 p-6 rounded-3xl shadow-warm">
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-gold-400">1st Floor</p>
+                <p class="text-xs sm:text-sm text-cream-200 mt-1">Orchid King of Malls, Mahaveer Nagar, Kalaburagi</p>
+              </div>
+            </div>
+
+            <div class="space-y-4 sm:space-y-6">
+              <div class="bg-terracotta-500 text-white p-6 rounded-3xl shadow-warm">
+                <i class="fa-solid fa-mug-saucer text-2xl mb-2 text-cream-100"></i>
+                <p class="font-serif text-2xl font-bold leading-snug">Crafted Fresh to Order</p>
+                <p class="text-xs text-cream-100/90 mt-1">From rich espresso shots to loaded stone-baked pizzas.</p>
+              </div>
+              <div class="rounded-3xl overflow-hidden shadow-warm aspect-[4/5]">
+                <img
+                  src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80"
+                  onerror="this.src='https://placehold.co/500x625/C86D51/FDFBF7?text=Artisan+Coffee'"
+                  alt="Pouring latte art at Imara's Cafe"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Story Copy -->
+        <div class="lg:col-span-6 space-y-6 reveal reveal-delay-1">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-terracotta-500/10 text-terracotta-600 text-xs font-bold uppercase tracking-widest">
+            <span>Our Story &amp; Philosophy</span>
+          </div>
+
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-espresso-900 leading-tight">
+            A Warm Sanctuary Above the Bustle of <span class="italic text-terracotta-600">Gulbarga.</span>
+          </h2>
+
+          <p class="text-espresso-700 text-base sm:text-lg leading-relaxed">
+            Located on the 1st Floor of <strong>Orchid King of Malls</strong> in Khuba Plot, <strong>Imara's Cafe &amp; Resto</strong> was envisioned as Kalaburagi’s welcoming neighborhood hideaway—a space where rich espresso aromas blend seamlessly with hearty casual dining.
+          </p>
+
+          <p class="text-espresso-600 text-base leading-relaxed">
+            Whether you’re catching up with friends over crisp gourmet wraps and bubbling signature pizzas, cooling off after shopping with a zesty mint mojito, or grabbing a swift takeaway brew, every plate and cup is prepared with warmth, consistency, and care.
+          </p>
+
+          <!-- Highlights Grid -->
+          <div class="grid sm:grid-cols-2 gap-4 pt-3">
+            <div class="p-4 rounded-2xl bg-cream-100 border border-cream-200/80 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-espresso-900 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-fire-burner"></i>
+              </div>
+              <div>
+                <h3 class="font-serif text-xl font-bold text-espresso-900">Casual Resto Kitchen</h3>
+                <p class="text-xs text-espresso-600 mt-1 leading-relaxed">Signature pizzas, grilled wraps, and crowd-favorite starters.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-cream-100 border border-cream-200/80 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-terracotta-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-martini-glass-citrus"></i>
+              </div>
+              <div>
+                <h3 class="font-serif text-xl font-bold text-espresso-900">Coffee &amp; Coolers Bar</h3>
+                <p class="text-xs text-espresso-600 mt-1 leading-relaxed">Velvety lattes, cold brews, and freshly muddled mojitos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE FILTERABLE MENU SECTION ==================== -->
+  <section id="menu" class="py-20 sm:py-28 bg-cream-100 border-y border-cream-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto space-y-4 reveal">
+        <span class="inline-block px-3.5 py-1.5 rounded-full bg-espresso-900 text-gold-400 text-xs font-bold uppercase tracking-widest">
+          Curated Menu · ₹1 – ₹800
+        </span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-espresso-900">
+          Crafted for Every Craving
+        </h2>
+        <p class="text-espresso-600 text-sm sm:text-base">
+          Explore our guest-favorite signature pizzas, flavorful wraps, chilled mojitos, and artisan brews. Tap <strong>+ Add</strong> to build a quick Dine-In or Takeaway request.
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs + Dietary Filter -->
+      <div class="mt-10 flex flex-col md:flex-row items-center justify-between gap-4 reveal">
+        <!-- Category Pills -->
+        <div id="menu-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar w-full md:w-auto pb-2 md:pb-0">
+          <button data-category="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap bg-espresso-900 text-cream-50 shadow-md transition-all">
+            All Favorites
+          </button>
+          <button data-category="pizzas" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap bg-cream-50 text-espresso-800 hover:bg-cream-200 border border-cream-200 transition-all">
+            Signature Pizzas
+          </button>
+          <button data-category="wraps" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap bg-cream-50 text-espresso-800 hover:bg-cream-200 border border-cream-200 transition-all">
+            Gourmet Wraps &amp; Mains
+          </button>
+          <button data-category="mojitos" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap bg-cream-50 text-espresso-800 hover:bg-cream-200 border border-cream-200 transition-all">
+            Refreshing Mojitos
+          </button>
+          <button data-category="coffee" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap bg-cream-50 text-espresso-800 hover:bg-cream-200 border border-cream-200 transition-all">
+            Artisan Coffee &amp; Brews
+          </button>
+        </div>
+
+        <!-- Veg Only Toggle -->
+        <label class="inline-flex items-center gap-2.5 cursor-pointer bg-cream-50 px-4 py-2 rounded-full border border-cream-200 shrink-0 self-end md:self-auto">
+          <input type="checkbox" id="veg-only-toggle" class="sr-only peer" />
+          <div class="w-9 h-5 bg-cream-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all relative peer-checked:bg-emerald-600"></div>
+          <span class="text-xs font-semibold text-espresso-800 flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-xs border border-emerald-600 flex items-center justify-center">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            </span>
+            Veg Only
+          </span>
+        </label>
+      </div>
+
+      <!-- Menu Cards Grid (Populated dynamically via JS) -->
+      <div id="menu-grid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- JS injects menu items here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== AMBIANCE & INSTAGRAM FEED SECTION ==================== -->
+  <section id="vibe" class="py-20 sm:py-28 bg-espresso-950 text-cream-50 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div class="space-y-3">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-gold-400 text-xs font-bold uppercase tracking-widest">
+            <i class="fa-brands fa-instagram"></i>
+            <span>@imaras_cafe</span>
+          </span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-cream-50">
+            The Vibe Inside Orchid Mall
+          </h2>
+          <p class="text-cream-300 max-w-xl text-sm sm:text-base">
+            Warm pendant lighting, inviting corners, and plates made to be shared. Follow our latest brews, seasonal specials, and cafe moments on Instagram.
+          </p>
+        </div>
+
+        <a href="https://www.instagram.com/imaras_cafe?dmpr=azd2Z2V4NjNzMGVs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-terracotta-500 to-gold-500 hover:opacity-95 text-white font-semibold text-sm shadow-lg transition-all hover:-translate-y-0.5 self-start md:self-auto">
+          <i class="fa-brands fa-instagram text-lg"></i>
+          <span>Follow @imaras_cafe</span>
+        </a>
+      </div>
+
+      <!-- Aesthetic 4-Card Gallery Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 reveal">
+        <!-- Card 1 -->
+        <a href="https://www.instagram.com/imaras_cafe?dmpr=azd2Z2V4NjNzMGVs" target="_blank" rel="noopener noreferrer" class="group relative rounded-3xl overflow-hidden aspect-[4/5] bg-espresso-900 border border-white/10">
+          <img
+            src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80"
+            onerror="this.src='https://placehold.co/500x625/231712/E2B86B?text=Morning+Espresso'"
+            alt="Specialty coffee pour at Imara's Cafe"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/90 via-espresso-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute bottom-4 left-4 right-4">
+            <span class="text-[11px] text-gold-400 uppercase tracking-wider font-semibold">Barista Craft</span>
+            <p class="font-serif text-lg font-bold text-cream-50 mt-0.5">Golden Hour Espresso</p>
+          </div>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="https://www.instagram.com/imaras_cafe?dmpr=azd2Z2V4NjNzMGVs" target="_blank" rel="noopener noreferrer" class="group relative rounded-3xl overflow-hidden aspect-[4/5] bg-espresso-900 border border-white/10 lg:translate-y-6">
+          <img
+            src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80"
+            onerror="this.src='https://placehold.co/500x625/34231B/E2B86B?text=Signature+Pizza'"
+            alt="Signature cheesy pizza at Imara's Cafe & Resto"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/90 via-espresso-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute bottom-4 left-4 right-4">
+            <span class="text-[11px] text-gold-400 uppercase tracking-wider font-semibold">Fresh From Oven</span>
+            <p class="font-serif text-lg font-bold text-cream-50 mt-0.5">Signature Crust &amp; Melt</p>
+          </div>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="https://www.instagram.com/imaras_cafe?dmpr=azd2Z2V4NjNzMGVs" target="_blank" rel="noopener noreferrer" class="group relative rounded-3xl overflow-hidden aspect-[4/5] bg-espresso-900 border border-white/10">
+          <img
+            src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80"
+            onerror="this.src='https://placehold.co/500x625/C86D51/FDFBF7?text=Chilled+Mojitos'"
+            alt="Refreshing citrus and mint mojitos"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/90 via-espresso-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute bottom-4 left-4 right-4">
+            <span class="text-[11px] text-gold-400 uppercase tracking-wider font-semibold">Coolers</span>
+            <p class="font-serif text-lg font-bold text-cream-50 mt-0.5">Zesty Citrus Mojitos</p>
+          </div>
+        </a>
+
+        <!-- Card 4 -->
+        <a href="https://www.instagram.com/imaras_cafe?dmpr=azd2Z2V4NjNzMGVs" target="_blank" rel="noopener noreferrer" class="group relative rounded-3xl overflow-hidden aspect-[4/5] bg-espresso-900 border border-white/10 lg:translate-y-6">
+          <img
+            src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=600&q=80"
+            onerror="this.src='https://placehold.co/500x625/231712/E2B86B?text=Cozy+Corners'"
+            alt="Cozy cafe table ambiance"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/90 via-espresso-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute bottom-4 left-4 right-4">
+            <span class="text-[11px] text-gold-400 uppercase tracking-wider font-semibold">Hangout Spot</span>
+            <p class="font-serif text-lg font-bold text-cream-50 mt-0.5">Evenings at Orchid Mall</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GUEST HIGHLIGHTS / TESTIMONIALS SECTION ==================== -->
+  <section id="reviews" class="py-20 sm:py-28 bg-cream-50 grain-overlay">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto space-y-3 mb-14 reveal">
+        <span class="inline-block px-3.5 py-1.5 rounded-full bg-terracotta-500/10 text-terracotta-600 text-xs font-bold uppercase tracking-widest">
+          Guest Experiences
+        </span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-espresso-900">
+          What Kalaburagi Loves About Us
+        </h2>
+        <p class="text-espresso-600 text-sm sm:text-base">
+          Real highlights from diners who visited us on the 1st Floor of Orchid King of Malls.
+        </p>
+      </div>
+
+      <!-- Testimonials Grid -->
+      <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Review 1 -->
+        <div class="bg-white p-7 sm:p-8 rounded-3xl shadow-warm border border-cream-200 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-1 text-gold-500 text-sm">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <span class="text-xs font-medium text-espresso-600 bg-cream-100 px-3 py-1 rounded-full">Google Review</span>
+            </div>
+            <p class="font-serif text-xl italic text-espresso-900 leading-relaxed">
+              “Awesome taste and fast service, I really like it! Great spot to relax and enjoy good food right inside Orchid Mall.”
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-cream-100 flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-espresso-900 text-gold-400 font-serif font-bold text-lg flex items-center justify-center">
+              AB
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-espresso-900">Ali Belief</h4>
+              <p class="text-xs text-espresso-600">Local Guide · Kalaburagi</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="bg-espresso-900 text-cream-50 p-7 sm:p-8 rounded-3xl shadow-warm-lg border border-gold-400/20 flex flex-col justify-between reveal reveal-delay-1">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-1 text-gold-400 text-sm">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+              </div>
+              <span class="text-xs font-medium text-gold-400 bg-white/10 px-3 py-1 rounded-full">Culinary Praise</span>
+            </div>
+            <p class="font-serif text-xl italic text-cream-50 leading-relaxed">
+              “On the culinary front, the cafe truly delivers. Tried their signature pizza, a flavorful wrap, and a refreshing mojito—each hit the mark.”
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-white/10 flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-terracotta-500 text-white font-serif font-bold text-lg flex items-center justify-center">
+              RR
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-cream-50">Ridu n Riya</h4>
+              <p class="text-xs text-cream-300">Local Guide · 67 Reviews</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="bg-white p-7 sm:p-8 rounded-3xl shadow-warm border border-cream-200 flex flex-col justify-between reveal reveal-delay-2">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-1 text-gold-500 text-sm">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <span class="text-xs font-medium text-espresso-600 bg-cream-100 px-3 py-1 rounded-full">Ambiance</span>
+            </div>
+            <p class="font-serif text-xl italic text-espresso-900 leading-relaxed">
+              “Good food and genuinely good ambiance. Comfortable seating on the first floor makes it a lovely hangout for coffee and snacks.”
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-cream-100 flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-cream-200 text-espresso-900 font-serif font-bold text-lg flex items-center justify-center">
+              KG
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-espresso-900">Kalaburagi Diner</h4>
+              <p class="text-xs text-espresso-600">Verified Mall Visitor</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LOCATION, HOURS & VISIT US SECTION ==================== -->
+  <section id="visit" class="py-20 sm:py-28 bg-cream-100 border-t border-cream-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-[2rem] shadow-warm-lg border border-cream-200 overflow-hidden reveal">
+        <div class="grid lg:grid-cols-12">
+          <!-- Left Info Column -->
+          <div class="lg:col-span-6 p-8 sm:p-12 space-y-8">
+            <div class="space-y-2">
+              <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Find Us in Kalaburagi</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900">
+                Visit Imara's Cafe &amp; Resto
+              </h2>
+              <p class="text-espresso-600 text-sm">
+                Conveniently situated inside Orchid King of Malls—ideal for post-shopping coffee, casual lunches, and evening hangouts.
+              </p>
+            </div>
+
+            <!-- Address Block -->
+            <div class="space-y-5">
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-cream-100 text-terracotta-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <i class="fa-solid fa-location-dot text-lg"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-espresso-900 text-sm uppercase tracking-wider">Address</h3>
+                  <p id="cafe-address-text" class="text-espresso-700 text-sm sm:text-base mt-1 leading-relaxed">
+                    1st Floor, Orchid Mall (Orchid King of Malls), Mahaveer Nagar, Khuba Plot, Brhampur, Kalaburagi, Karnataka 585102
+                  </p>
+                  <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                    <button onclick="copyPlusCode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cream-100 hover:bg-cream-200 text-espresso-800 text-xs font-mono transition-colors">
+                      <i class="fa-solid fa-compass text-terracotta-500"></i>
+                      <span id="copy-plus-label">Copy Plus Code (8RHM+7G)</span>
+                    </button>
+                    <button onclick="copyAddress()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-espresso-900 hover:bg-espresso-800 text-cream-50 text-xs font-medium transition-colors">
+                      <i class="fa-regular fa-copy"></i>
+                      <span id="copy-btn-label">Copy Full Address</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Operating Hours -->
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-cream-100 text-terracotta-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <i class="fa-regular fa-clock text-lg"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-espresso-900 text-sm uppercase tracking-wider">Hours &amp; Pricing</h3>
+                  <p class="text-espresso-800 font-semibold text-sm sm:text-base mt-1">
+                    Open Daily · Closes at 10:00 PM
+                  </p>
+                  <p class="text-xs text-espresso-600 mt-0.5">
+                    Average spend: ₹1 – ₹800 per person · Dine-in &amp; Takeaway available
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pt-2 flex flex-col sm:flex-row gap-3.5">
+              <a href="https://www.google.com/maps/dir/?api=1&destination=17.3281938,76.8338257&destination_place_id=ChIJ60ssIgDHyDsRmzJnNT7skmQ" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-espresso-900 hover:bg-espresso-800 text-cream-50 font-semibold text-sm shadow-lg transition-all">
+                <i class="fa-solid fa-diamond-turn-right text-gold-400"></i>
+                <span>Get Turn-by-Turn Directions</span>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Imara's+cafe+%26+resto+Orchid+Mall+Kalaburagi" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-cream-100 hover:bg-cream-200 text-espresso-900 border border-cream-300 font-semibold text-sm transition-all">
+                <i class="fa-solid fa-map-pin text-terracotta-600"></i>
+                <span>Open in Maps</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Styled Map Visual & Interactive Pin Card -->
+          <div class="lg:col-span-6 relative min-h-[380px] bg-espresso-900 flex flex-col justify-between p-6 sm:p-10 overflow-hidden">
+            <!-- Embedded Google Maps Iframe (Universal format without API key or X-Frame-Options issues) -->
+            <iframe
+              title="Imara's Cafe & Resto Location Map"
+              src="https://maps.google.com/maps?q=17.3281938,76.8338257+(Imara's%20Cafe%20%26%20Resto)&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              class="absolute inset-0 w-full h-full border-0 opacity-90 contrast-105"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+
+            <!-- Top Floating Mall Pill -->
+            <div class="relative z-10 self-start bg-espresso-950/90 backdrop-blur-md text-cream-50 px-4 py-2.5 rounded-2xl border border-white/15 shadow-xl flex items-center gap-3 pointer-events-none">
+              <span class="w-3 h-3 rounded-full bg-terracotta-500 animate-ping"></span>
+              <div>
+                <p class="text-xs font-bold">Orchid King of Malls · Floor 1</p>
+                <p class="text-[11px] text-cream-300">Khuba Plot, Brhampur, Kalaburagi</p>
+              </div>
+            </div>
+
+            <!-- Bottom Floating Quick Card -->
+            <div class="relative z-10 bg-white/95 backdrop-blur-md p-5 rounded-2xl shadow-xl border border-cream-200 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-serif text-xl font-bold text-espresso-900">Imara's Cafe &amp; Resto</p>
+                <p class="text-xs text-espresso-600">17.3282° N, 76.8338° E · Plus Code: 8RHM+7G</p>
+              </div>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=17.3281938,76.8338257&destination_place_id=ChIJ60ssIgDHyDsRmzJnNT7skmQ" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold shrink-0 transition-colors">
+                Navigate <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-espresso-950 text-cream-300 pt-16 pb-24 sm:pb-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-terracotta-500 flex items-center justify-center text-white">
+              <i class="fa-solid fa-mug-hot"></i>
+            </div>
+            <div>
+              <span class="font-serif text-2xl font-bold text-cream-50 block leading-none">Imara's</span>
+              <span class="text-[10px] uppercase tracking-[0.25em] text-gold-400 font-semibold block mt-1">Cafe &amp; Resto</span>
+            </div>
+          </div>
+          <p class="text-sm text-cream-300/80 leading-relaxed">
+            Artisan coffee, signature pizzas, flavorful wraps &amp; refreshing mojitos on the 1st Floor of Orchid King of Malls, Kalaburagi.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-serif text-lg font-bold text-cream-50 mb-4">Explore</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#about" class="hover:text-gold-400 transition-colors">Our Story</a></li>
+            <li><a href="#menu" class="hover:text-gold-400 transition-colors">Full Menu</a></li>
+            <li><a href="#vibe" class="hover:text-gold-400 transition-colors">Ambiance &amp; Gallery</a></li>
+            <li><a href="#reviews" class="hover:text-gold-400 transition-colors">Guest Reviews</a></li>
+          </ul>
+        </div>
+
+        <!-- Location -->
+        <div>
+          <h4 class="font-serif text-lg font-bold text-cream-50 mb-4">Location &amp; Hours</h4>
+          <p class="text-sm text-cream-300/80 leading-relaxed">
+            1st Floor, Orchid Mall, Mahaveer Nagar, Khuba Plot, Brhampur, Kalaburagi, Karnataka 585102
+          </p>
+          <p class="text-sm text-gold-400 font-medium mt-3">
+            Open Daily · Closes 10:00 PM
+          </p>
+        </div>
+
+        <!-- Social & Actions -->
+        <div>
+          <h4 class="font-serif text-lg font-bold text-cream-50 mb-4">Connect With Us</h4>
+          <div class="flex items-center gap-3">
+            <a href="https://www.instagram.com/imaras_cafe?dmpr=azd2Z2V4NjNzMGVs" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-terracotta-500 text-cream-50 flex items-center justify-center transition-colors">
+              <i class="fa-brands fa-instagram text-lg"></i>
+            </a>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=17.3281938,76.8338257&destination_place_id=ChIJ60ssIgDHyDsRmzJnNT7skmQ" target="_blank" rel="noopener noreferrer" aria-label="Google Maps Directions" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-terracotta-500 text-cream-50 flex items-center justify-center transition-colors">
+              <i class="fa-solid fa-map-location-dot text-lg"></i>
+            </a>
+          </div>
+          <button onclick="openOrderModal('reserve')" class="mt-4 w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-cream-50 text-xs font-semibold transition-colors">
+            Book a Table / Takeaway Inquiry
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-300/60">
+        <p>© <span id="current-year"></span> Imara's Cafe &amp; Resto · Orchid King of Malls, Kalaburagi. All rights reserved.</p>
+        <p>Dine-In · Takeaway · ₹1–₹800 per person</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING MOBILE ORDER BAR (Appears when items added) ==================== -->
+  <div id="floating-cart-bar" class="fixed bottom-4 inset-x-4 z-40 max-w-lg mx-auto transform translate-y-28 opacity-0 pointer-events-none transition-all duration-300">
+    <button onclick="openOrderModal('order')" class="w-full bg-espresso-900/95 backdrop-blur-xl text-cream-50 p-4 rounded-2xl shadow-2xl border border-gold-400/30 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span id="floating-cart-count" class="w-8 h-8 rounded-xl bg-terracotta-500 text-white font-bold text-sm flex items-center justify-center">
+          0
+        </span>
+        <div class="text-left">
+          <p class="text-xs text-cream-300">Your Order Tray</p>
+          <p id="floating-cart-total" class="font-serif text-lg font-bold text-gold-400">₹0</p>
+        </div>
+      </div>
+      <span class="px-4 py-2 rounded-xl bg-terracotta-500 text-white text-xs font-bold flex items-center gap-1.5">
+        Review &amp; Send <i class="fa-solid fa-arrow-right"></i>
+      </span>
+    </button>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-notification" class="fixed top-24 right-4 z-50 transform translate-x-full opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-espresso-900 text-cream-50 px-5 py-3.5 rounded-2xl shadow-2xl border border-gold-400/30 flex items-center gap-3 text-sm font-medium">
+      <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+      <span id="toast-message">Added to your tray</span>
+    </div>
+  </div>
+
+  <!-- ==================== RESERVATION & TAKEAWAY ORDER MODAL ==================== -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso-950/80 backdrop-blur-sm">
+    <div class="bg-cream-50 w-full max-w-xl rounded-3xl shadow-2xl border border-cream-200 overflow-hidden max-h-[90vh] flex flex-col animate-fadeIn">
+      <!-- Modal Header -->
+      <div class="bg-espresso-900 text-cream-50 px-6 py-5 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-gold-400 font-bold">Imara's Cafe &amp; Resto</span>
+          <h3 class="font-serif text-2xl font-bold">Table Booking &amp; Order Request</h3>
+        </div>
+        <button onclick="closeOrderModal()" aria-label="Close Modal" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-cream-50 flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Modal Mode Tabs -->
+      <div class="grid grid-cols-2 bg-cream-100 p-1.5 mx-6 mt-5 rounded-2xl border border-cream-200">
+        <button id="tab-reserve" onclick="switchModalTab('reserve')" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-espresso-900 text-cream-50 shadow transition-all">
+          <i class="fa-solid fa-utensils mr-1.5"></i> Book Dine-In Table
+        </button>
+        <button id="tab-order" onclick="switchModalTab('order')" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold text-espresso-700 hover:text-espresso-900 transition-all">
+          <i class="fa-solid fa-bag-shopping mr-1.5"></i> Takeaway / Pre-Order (<span id="modal-tab-count">0</span>)
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <!-- Form View -->
+        <form id="cafe-inquiry-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+          <!-- Selected Items Summary (Shown in Order Tab or whenever items exist) -->
+          <div id="modal-cart-section" class="bg-white p-4 rounded-2xl border border-cream-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-espresso-700">Selected Items</span>
+              <button type="button" onclick="clearCart()" id="clear-cart-btn" class="text-xs text-terracotta-600 hover:underline font-medium hidden">
+                Clear all
+              </button>
+            </div>
+            <div id="modal-cart-items" class="space-y-2.5 max-h-40 overflow-y-auto pr-1">
+              <!-- Populated by JS -->
+            </div>
+            <div id="modal-cart-footer" class="hidden pt-2.5 border-t border-cream-100 flex items-center justify-between font-bold text-espresso-900">
+              <span class="text-sm">Estimated Total</span>
+              <span id="modal-cart-total" class="font-serif text-xl text-terracotta-600">₹0</span>
+            </div>
+          </div>
+
+          <!-- Guest Details -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-espresso-800 mb-1.5">Your Name *</label>
+              <input type="text" id="guest-name" required placeholder="e.g., Aarav Sharma" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 text-sm text-espresso-900 focus:outline-none focus:border-terracotta-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-espresso-800 mb-1.5">Phone / WhatsApp *</label>
+              <input type="tel" id="guest-phone" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 text-sm text-espresso-900 focus:outline-none focus:border-terracotta-500" />
+            </div>
+          </div>
+
+          <!-- Dine-In Specific Fields -->
+          <div id="dine-in-fields" class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-espresso-800 mb-1.5">Guests</label>
+              <select id="guest-count" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 text-sm text-espresso-900 focus:outline-none focus:border-terracotta-500">
+                <option value="2 Guests">2 Guests</option>
+                <option value="3-4 Guests">3–4 Guests</option>
+                <option value="5-6 Guests">5–6 Guests</option>
+                <option value="7+ Group">7+ Group</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-espresso-800 mb-1.5">Preferred Time</label>
+              <input type="time" id="visit-time" value="19:30" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 text-sm text-espresso-900 focus:outline-none focus:border-terracotta-500" />
+            </div>
+          </div>
+
+          <!-- Special Note -->
+          <div>
+            <label class="block text-xs font-bold text-espresso-800 mb-1.5">Special Preferences (Optional)</label>
+            <input type="text" id="guest-notes" placeholder="e.g., Less ice in mojito, corner booth, extra spicy..." class="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 text-sm text-espresso-900 focus:outline-none focus:border-terracotta-500" />
+          </div>
+
+          <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-terracotta-500 to-terracotta-600 hover:from-terracotta-600 hover:to-terracotta-700 text-white font-bold text-sm shadow-lg shadow-terracotta-600/25 transition-all">
+            Confirm Request at Imara's Cafe
+          </button>
+        </form>
+
+        <!-- Confirmation Success State (Hidden initially) -->
+        <div id="confirmation-view" class="hidden text-center py-6 space-y-4">
+          <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <h4 class="font-serif text-3xl font-bold text-espresso-900">Request Confirmed!</h4>
+          <p id="confirmation-summary" class="text-sm text-espresso-700 max-w-md mx-auto leading-relaxed">
+            Thank you! Your table &amp; order details at Imara's Cafe &amp; Resto (1st Floor, Orchid Mall) have been prepared.
+          </p>
+          <div class="bg-cream-100 p-4 rounded-2xl border border-cream-200 text-xs text-espresso-700 space-y-1">
+            <p><strong>Location:</strong> 1st Floor, Orchid King of Malls, Kalaburagi</p>
+            <p><strong>Hours:</strong> Open Today until 10:00 PM</p>
+          </div>
+          <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=17.3281938,76.8338257&destination_place_id=ChIJ60ssIgDHyDsRmzJnNT7skmQ" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-espresso-900 text-cream-50 text-xs font-bold">
+              Get Directions
+            </a>
+            <button onclick="resetModalForm()" class="px-5 py-3 rounded-xl bg-cream-200 text-espresso-900 text-xs font-bold">
+              Done
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 1. MENU DATA (Curated around customer favorites & ₹1–₹800 pricing)
+    const menuItems = [
+      {
+        id: 1,
+        name: "Imara's Signature Loaded Pizza",
+        category: "pizzas",
+        price: 340,
+        veg: true,
+        badge: "Bestseller",
+        description: "Crisp hand-stretched crust topped with roasted bell peppers, olives, sweet corn, jalapenos & three-cheese melt.",
+        image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 2,
+        name: "Smoky Peri-Peri Chicken Pizza",
+        category: "pizzas",
+        price: 420,
+        veg: false,
+        badge: "Chef's Pick",
+        description: "Tender flame-grilled peri-peri chicken chunks, caramelized onions, paprika & mozzarella on house marinara.",
+        image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 3,
+        name: "Classic Margherita Basil Pizza",
+        category: "pizzas",
+        price: 260,
+        veg: true,
+        badge: "Classic",
+        description: "San Marzano-style tomato sauce, fresh buffalo mozzarella, aromatic sweet basil & extra virgin olive oil.",
+        image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 4,
+        name: "Grilled Paneer Tikka Wrap",
+        category: "wraps",
+        price: 210,
+        veg: true,
+        badge: "Guest Favorite",
+        description: "Char-grilled spiced cottage cheese, crunchy slaw, mint yogurt drizzle & pickled onions in a toasted tortilla.",
+        image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 5,
+        name: "Crispy Herb Chicken Wrap",
+        category: "wraps",
+        price: 240,
+        veg: false,
+        badge: "Popular",
+        description: "Juicy herb-marinated chicken strips, garlic aioli, crisp iceberg lettuce & cheddar wrapped warm.",
+        image: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 6,
+        name: "Creamy Alfredo Penne Pasta",
+        category: "wraps",
+        price: 290,
+        veg: true,
+        badge: "Comfort Bowl",
+        description: "Al dente penne tossed in velvety parmesan cream sauce with sauteed mushrooms, herbs & garlic toast.",
+        image: "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 7,
+        name: "Classic Virgin Mint Mojito",
+        category: "mojitos",
+        price: 140,
+        veg: true,
+        badge: "Most Ordered",
+        description: "Freshly muddled garden mint leaves, zesty Kagzi lime wedges, cane sugar & sparkling chilled soda.",
+        image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 8,
+        name: "Blue Lagoon Citrus Cooler",
+        category: "mojitos",
+        price: 160,
+        veg: true,
+        badge: "Refreshing",
+        description: "Vibrant blue curacao syrup balanced with fresh lemon juice, crushed ice & crisp effervescence.",
+        image: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 9,
+        name: "Watermelon Basil Mojito",
+        category: "mojitos",
+        price: 170,
+        veg: true,
+        badge: "Seasonal",
+        description: "Cold-pressed sweet watermelon juice muddled with sweet basil, lime & a hint of Himalayan salt.",
+        image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 10,
+        name: "Hazelnut Velvet Latte",
+        category: "coffee",
+        price: 180,
+        veg: true,
+        badge: "Barista Special",
+        description: "Rich double-shot Chikmagalur Arabica espresso poured over steamed silky milk & roasted hazelnut.",
+        image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 11,
+        name: "Caramel Iced Cold Brew",
+        category: "coffee",
+        price: 200,
+        veg: true,
+        badge: "Chilled Brew",
+        description: "18-hour slow-steeped smooth cold brew coffee served over crystal ice with salted caramel swirl.",
+        image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 12,
+        name: "Artisan Cappuccino & Brownie Duo",
+        category: "coffee",
+        price: 280,
+        veg: true,
+        badge: "Evening Combo",
+        description: "Classic frothy cappuccino paired with a warm fudgy dark chocolate walnut brownie.",
+        image: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    // State
+    let activeCategory = 'all';
+    let vegOnly = false;
+    let cart = []; // Array of { id, name, price, qty }
+    let currentModalTab = 'reserve';
+
+    // DOM Elements
+    const menuGrid = document.getElementById('menu-grid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const vegToggle = document.getElementById('veg-only-toggle');
+
+    // Render Menu Items
+    function renderMenu() {
+      const filtered = menuItems.filter(item => {
+        const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
+        const matchesVeg = !vegOnly || item.veg;
+        return matchesCategory && matchesVeg;
+      });
+
+      if (filtered.length === 0) {
+        menuGrid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-cream-50 rounded-3xl border border-cream-200">
+            <p class="font-serif text-2xl text-espresso-900">No items match this filter.</p>
+            <p class="text-sm text-espresso-600 mt-1">Try switching categories or turning off the Veg Only toggle.</p>
+          </div>
+        `;
+        return;
+      }
+
+      menuGrid.innerHTML = filtered.map((item, idx) => {
+        const inCart = cart.find(c => c.id === item.id);
+        const qty = inCart ? inCart.qty : 0;
+
+        return `
+          <article class="group bg-cream-50 rounded-3xl overflow-hidden shadow-warm border border-cream-200/90 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-warm-lg" style="animation: fadeUp 0.45s ease forwards; animation-delay: ${idx * 45}ms;">
+            <div>
+              <!-- Image Header -->
+              <div class="relative aspect-[16/11] overflow-hidden bg-espresso-900">
+                <img
+                  src="${item.image}"
+                  onerror="this.src='https://placehold.co/600x420/34231B/E2B86B?text=${encodeURIComponent(item.name)}'"
+                  alt="${item.name}"
+                  loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/60 via-transparent to-transparent"></div>
+
+                <!-- Top Badges -->
+                <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full bg-espresso-950/80 backdrop-blur-md text-gold-400 text-[11px] font-bold tracking-wide">
+                    ${item.badge}
+                  </span>
+
+                  <!-- Veg / Non-Veg Indicator -->
+                  <span title="${item.veg ? 'Vegetarian' : 'Non-Vegetarian'}" class="w-6 h-6 rounded-md bg-white/95 flex items-center justify-center shadow">
+                    <span class="w-3.5 h-3.5 border ${item.veg ? 'border-emerald-600' : 'border-red-600'} flex items-center justify-center">
+                      <span class="w-2 h-2 rounded-full ${item.veg ? 'bg-emerald-600' : 'bg-red-600'}"></span>
+                    </span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Content -->
+              <div class="p-6">
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-serif text-2xl font-bold text-espresso-900 leading-snug group-hover:text-terracotta-600 transition-colors">
+                    ${item.name}
+                  </h3>
+                  <span class="font-serif text-xl font-bold text-espresso-900 shrink-0">
+                    ₹${item.price}
+                  </span>
+                </div>
+                <p class="text-espresso-600 text-sm mt-2 leading-relaxed">
+                  ${item.description}
+                </p>
+              </div>
+            </div>
+
+            <!-- Card Footer Action -->
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between">
+              <span class="text-xs font-medium text-espresso-600 capitalize">
+                ${item.category === 'wraps' ? 'Wraps & Mains' : item.category}
+              </span>
+
+              ${qty === 0 ? `
+                <button onclick="addToCart(${item.id})" class="px-4 py-2.5 rounded-xl bg-espresso-900 hover:bg-terracotta-500 text-cream-50 text-xs font-bold transition-colors flex items-center gap-1.5 shadow-sm active:scale-95">
+                  <i class="fa-solid fa-plus"></i> Add to Tray
+                </button>
+              ` : `
+                <div class="inline-flex items-center gap-2 bg-terracotta-500 text-white rounded-xl px-2 py-1 shadow">
+                  <button onclick="updateQty(${item.id}, -1)" aria-label="Decrease quantity" class="w-7 h-7 rounded-lg hover:bg-white/20 flex items-center justify-center font-bold">
+                    -
+                  </button>
+                  <span class="text-xs font-bold px-1.5">${qty}</span>
+                  <button onclick="updateQty(${item.id}, 1)" aria-label="Increase quantity" class="w-7 h-7 rounded-lg hover:bg-white/20 flex items-center justify-center font-bold">
+                    +
+                  </button>
+                </div>
+              `}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Category Filter Event Listeners
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-espresso-900', 'text-cream-50', 'shadow-md');
+          b.classList.add('bg-cream-50', 'text-espresso-800', 'border', 'border-cream-200');
+        });
+        btn.classList.remove('bg-cream-50', 'text-espresso-800', 'border', 'border-cream-200');
+        btn.classList.add('bg-espresso-900', 'text-cream-50', 'shadow-md');
+
+        activeCategory = btn.dataset.category;
+        renderMenu();
+      });
+    });
+
+    // Veg Toggle Listener
+    vegToggle.addEventListener('change', (e) => {
+      vegOnly = e.target.checked;
+      renderMenu();
+    });
+
+    // Cart Functions
+    function addToCart(id) {
+      const item = menuItems.find(m => m.id === id);
+      if (!item) return;
+
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+      }
+
+      updateCartUI();
+      renderMenu();
+      showToast(`Added "${item.name}" to tray`);
+    }
+
+    function updateQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+
+      updateCartUI();
+      renderMenu();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCartUI();
+      renderMenu();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      // Navbar Badge
+      const navBadge = document.getElementById('nav-cart-badge');
+      if (totalItems > 0) {
+        navBadge.textContent = totalItems;
+        navBadge.classList.remove('hidden');
+      } else {
+        navBadge.classList.add('hidden');
+      }
+
+      // Floating Mobile Cart Bar
+      const floatingBar = document.getElementById('floating-cart-bar');
+      document.getElementById('floating-cart-count').textContent = totalItems;
+      document.getElementById('floating-cart-total').textContent = `₹${totalPrice}`;
+
+      if (totalItems > 0) {
+        floatingBar.classList.remove('translate-y-28', 'opacity-0', 'pointer-events-none');
+      } else {
+        floatingBar.classList.add('translate-y-28', 'opacity-0', 'pointer-events-none');
+      }
+
+      // Modal Cart Section
+      document.getElementById('modal-tab-count').textContent = totalItems;
+      const modalItemsContainer = document.getElementById('modal-cart-items');
+      const modalFooter = document.getElementById('modal-cart-footer');
+      const clearBtn = document.getElementById('clear-cart-btn');
+
+      if (cart.length === 0) {
+        modalItemsContainer.innerHTML = `
+          <p class="text-xs text-espresso-600 italic py-2">
+            No menu items added yet. You can still reserve a table or add dishes from the menu above.
+          </p>
+        `;
+        modalFooter.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+      } else {
+        modalItemsContainer.innerHTML = cart.map(item => `
+          <div class="flex items-center justify-between text-xs bg-cream-50 p-2.5 rounded-xl border border-cream-200/70">
+            <div class="pr-2">
+              <p class="font-bold text-espresso-900">${item.name}</p>
+              <p class="text-espresso-600">₹${item.price} × ${item.qty}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="updateQty(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-cream-200 hover:bg-cream-300 font-bold text-espresso-900">-</button>
+              <span class="font-bold w-4 text-center">${item.qty}</span>
+              <button type="button" onclick="updateQty(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-cream-200 hover:bg-cream-300 font-bold text-espresso-900">+</button>
+            </div>
+          </div>
+        `).join('');
+        document.getElementById('modal-cart-total').textContent = `₹${totalPrice}`;
+        modalFooter.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+      }
+    }
+
+    // Modal Controls
+    const orderModal = document.getElementById('order-modal');
+
+    function openOrderModal(tab = 'reserve') {
+      switchModalTab(tab);
+      updateCartUI();
+      orderModal.classList.remove('hidden');
+      orderModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOrderModal() {
+      orderModal.classList.add('hidden');
+      orderModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function switchModalTab(tab) {
+      currentModalTab = tab;
+      const tabReserve = document.getElementById('tab-reserve');
+      const tabOrder = document.getElementById('tab-order');
+      const dineInFields = document.getElementById('dine-in-fields');
+
+      if (tab === 'reserve') {
+        tabReserve.classList.add('bg-espresso-900', 'text-cream-50', 'shadow');
+        tabReserve.classList.remove('text-espresso-700');
+        tabOrder.classList.remove('bg-espresso-900', 'text-cream-50', 'shadow');
+        tabOrder.classList.add('text-espresso-700');
+        dineInFields.classList.remove('hidden');
+      } else {
+        tabOrder.classList.add('bg-espresso-900', 'text-cream-50', 'shadow');
+        tabOrder.classList.remove('text-espresso-700');
+        tabReserve.classList.remove('bg-espresso-900', 'text-cream-50', 'shadow');
+        tabReserve.classList.add('text-espresso-700');
+        dineInFields.classList.add('hidden');
+      }
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const guests = document.getElementById('guest-count').value;
+      const time = document.getElementById('visit-time').value;
+      const itemCount = cart.reduce((s, i) => s + i.qty, 0);
+
+      const summaryEl = document.getElementById('confirmation-summary');
+      if (currentModalTab === 'reserve') {
+        summaryEl.innerHTML = `Thank you, <strong>${name}</strong>! Your table for <strong>${guests}</strong> at <strong>${time}</strong>${itemCount > 0 ? ` along with <strong>${itemCount} pre-selected item(s)</strong>` : ''} has been logged for Imara's Cafe &amp; Resto.`;
+      } else {
+        summaryEl.innerHTML = `Thank you, <strong>${name}</strong>! Your takeaway inquiry${itemCount > 0 ? ` for <strong>${itemCount} item(s)</strong>` : ''} has been registered. We look forward to serving you on the 1st Floor of Orchid Mall.`;
+      }
+
+      document.getElementById('cafe-inquiry-form').classList.add('hidden');
+      document.getElementById('confirmation-view').classList.remove('hidden');
+    }
+
+    function resetModalForm() {
+      document.getElementById('cafe-inquiry-form').reset();
+      document.getElementById('cafe-inquiry-form').classList.remove('hidden');
+      document.getElementById('confirmation-view').classList.add('hidden');
+      closeOrderModal();
+    }
+
+    // Close modal on outside backdrop click
+    orderModal.addEventListener('click', (e) => {
+      if (e.target === orderModal) closeOrderModal();
+    });
+
+    // Copy Address & Plus Code to Clipboard (iFrame safe)
+    function copyToClipboardFallback(textToCopy, successToastMsg, btnLabelId, originalText, copiedText) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = textToCopy;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'absolute';
+      tempInput.style.left = '-9999px';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        const label = document.getElementById(btnLabelId);
+        if (label) {
+          label.textContent = copiedText;
+          setTimeout(() => { label.textContent = originalText; }, 2500);
+        }
+        showToast(successToastMsg);
+      } catch (err) {
+        showToast('Please copy manually: ' + textToCopy);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function copyAddress() {
+      const addressText = "Imara's cafe & resto, 1st Floor, Orchid Mall, Mahaveer Nagar, Khuba Plot, Brhampur, Kalaburagi, Karnataka 585102 (Plus Code: 8RHM+7G)";
+      copyToClipboardFallback(
+        addressText,
+        'Full address copied to clipboard',
+        'copy-btn-label',
+        'Copy Full Address',
+        'Copied Address!'
+      );
+    }
+
+    function copyPlusCode() {
+      copyToClipboardFallback(
+        '8RHM+7G Kalaburagi, Karnataka',
+        'Plus Code (8RHM+7G) copied to clipboard',
+        'copy-plus-label',
+        'Copy Plus Code (8RHM+7G)',
+        'Copied 8RHM+7G!'
+      );
+    }
+
+    // Toast Helper
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('translate-x-full', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-x-full', 'opacity-0');
+      }, 2600);
+    }
+
+    // IntersectionObserver for Smooth Scroll Reveals
+    const observerOptions = {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    };
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Navbar Shadow on Scroll
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 40) {
+        navbar.classList.add('bg-espresso-950/95', 'shadow-xl');
+        navbar.classList.remove('bg-espresso-950/75');
+      } else {
+        navbar.classList.remove('bg-espresso-950/95', 'shadow-xl');
+        navbar.classList.add('bg-espresso-950/75');
+      }
+    });
+
+    // Dynamic Year & Initial Render
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Add keyframe animation dynamically for filtered cards
+    const styleSheet = document.createElement('style');
+    styleSheet.textContent = `
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    `;
+    document.head.appendChild(styleSheet);
+
+    // Initialize Menu
+    renderMenu();
+  </script>
+</body>
+</html>
